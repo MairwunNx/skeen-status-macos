@@ -132,9 +132,7 @@ extension Color {
         switch logLevel {
         case .error, .fatal, .panic: self = .red
         case .warn: self = .orange
-        case .info: self = .green
-        case .debug, .trace: self = .purple
-        case .other: self = .secondary
+        case .info, .debug, .trace, .other: self = .secondary
         }
     }
 }

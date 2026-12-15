@@ -4,18 +4,12 @@ import SwiftUI
 /// material when Reduce Transparency is enabled.
 struct SectionCard<Content: View>: View {
     let title: LocalizedStringKey
-    var systemImage: String?
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let systemImage {
-                Label(title, systemImage: systemImage)
-                    .font(.headline)
-            } else {
-                Text(title)
-                    .font(.headline)
-            }
+            Text(title)
+                .font(.headline)
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)

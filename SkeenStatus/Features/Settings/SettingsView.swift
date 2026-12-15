@@ -9,7 +9,7 @@ struct ConnectionSettingsView: View {
 
     var body: some View {
         SettingsPage(store: store) {
-            SectionCard(title: "Router", systemImage: "wifi.router") {
+            SectionCard(title: "Router") {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                     GridRow {
                         Text("Address")
@@ -61,14 +61,14 @@ struct ConnectionSettingsView: View {
                 hostKeyRow
             }
 
-            SectionCard(title: "Commands After Login", systemImage: "terminal") {
+            SectionCard(title: "Commands After Login") {
                 StringListEditor(
                     hint: "Run in order in the same SSH session, before the status check. Keenetic needs “exec sh” to get from its CLI to a shell.",
                     items: $store.draft.postConnectCommands
                 )
             }
 
-            SectionCard(title: "Status Check", systemImage: "waveform.path.ecg") {
+            SectionCard(title: "Status Check") {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                     GridRow {
                         Text("Command")
@@ -122,7 +122,7 @@ struct ConnectionSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
-            SectionCard(title: "sing-box Clash API", systemImage: "point.3.connected.trianglepath.dotted") {
+            SectionCard(title: "sing-box Clash API") {
                 Toggle("Ask sing-box Directly", isOn: $store.draft.clashAPIEnabled)
                 if store.draft.clashAPIEnabled {
                     Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
@@ -178,19 +178,19 @@ struct ScriptsSettingsView: View {
 
     var body: some View {
         SettingsPage(store: store) {
-            SectionCard(title: "When skeen Stops", systemImage: "bolt.slash") {
+            SectionCard(title: "When skeen Stops") {
                 StringListEditor(
                     hint: "Run on this Mac through /bin/sh -c, in order. One failing command doesn’t stop the rest.",
                     items: $store.draft.onDownScripts
                 )
             }
-            SectionCard(title: "When skeen Runs Again", systemImage: "bolt") {
+            SectionCard(title: "When skeen Runs Again") {
                 StringListEditor(
                     hint: "Run on this Mac through /bin/sh -c, in order.",
                     items: $store.draft.onRecoverScripts
                 )
             }
-            SectionCard(title: "Unreachable Router", systemImage: "wifi.exclamationmark") {
+            SectionCard(title: "Unreachable Router") {
                 Toggle("Treat an unreachable router as stopped skeen", isOn: $store.draft.treatUnreachableAsDown)
                 Text("Then losing the router also runs the “stops” scripts.")
                     .font(.caption)
@@ -207,7 +207,7 @@ struct GeneralSettingsView: View {
 
     var body: some View {
         SettingsPage(store: store) {
-            SectionCard(title: "Language", systemImage: "globe") {
+            SectionCard(title: "Language") {
                 Picker("Language", selection: Binding(
                     get: { store.language },
                     set: { store.send(.languageChanged($0)) }
@@ -235,7 +235,7 @@ struct GeneralSettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            SectionCard(title: "Notifications", systemImage: "bell.badge") {
+            SectionCard(title: "Notifications") {
                 Toggle("Tell me when skeen stops and runs again", isOn: $store.draft.notificationsEnabled)
                 Toggle("Tell me when the router is unreachable", isOn: $store.draft.notifyUnreachable)
                     .disabled(!store.draft.notificationsEnabled)
@@ -243,7 +243,7 @@ struct GeneralSettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            SectionCard(title: "Startup", systemImage: "power") {
+            SectionCard(title: "Startup") {
                 Toggle("Open at login", isOn: $store.draft.launchAtLogin)
                 if store.loginItemEnabled != store.draft.launchAtLogin {
                     Text(store.loginItemEnabled ? String(localized: "On right now") : String(localized: "Off right now"))
@@ -251,7 +251,7 @@ struct GeneralSettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            SectionCard(title: "Move to Another Mac", systemImage: "arrow.left.arrow.right") {
+            SectionCard(title: "Move to Another Mac") {
                 Text("A file with the settings, the SSH password, the Clash API secret, and the router’s key, sealed with your passphrase: AES-256-GCM under a PBKDF2-SHA256 key. Without the passphrase the file is useless, so send the passphrase separately.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -270,7 +270,7 @@ struct GeneralSettingsView: View {
                     }
                 }
             }
-            SectionCard(title: "Diagnostics", systemImage: "stethoscope") {
+            SectionCard(title: "Diagnostics") {
                 HStack {
                     Text("The app’s own log: connections, state changes, scripts.")
                         .font(.callout)

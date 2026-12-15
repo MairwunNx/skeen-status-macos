@@ -6,7 +6,7 @@ struct ServiceControlView: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
-        SectionCard(title: "skeen Control", systemImage: "switch.2") {
+        SectionCard(title: "skeen Control") {
             versionRow
             Divider()
             VStack(alignment: .leading, spacing: 10) {
@@ -24,8 +24,6 @@ struct ServiceControlView: View {
 
     private var versionRow: some View {
         HStack(spacing: 10) {
-            Image(systemName: "info.circle")
-                .foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 2) {
                 let version = store.snapshot.version
                 Text(version?.summary ?? (store.isLoadingVersion ? String(localized: "Getting the version…") : String(localized: "Version unknown")))
