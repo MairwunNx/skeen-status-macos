@@ -135,4 +135,4 @@ Launch with `--demo` to run against a made-up router: no network, no Keychain, n
 - The wave orb takes its idea from the Shadertoy shaders [wdyczG](https://www.shadertoy.com/view/wdyczG) and [4sS3Dc](https://www.shadertoy.com/view/4sS3Dc). The Metal code is written from scratch.
 - [SKeen](https://github.com/jinndi/SKeen) and [sing-box](https://github.com/SagerNet/sing-box) do the real work on the router.
 
-> 🫡 Made by Pavel Erokhin (Павел Ерохин), aka mairwunnx.
+> Made by Pavel Erokhin (Павел Ерохин), aka mairwunnx.

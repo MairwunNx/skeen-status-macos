@@ -135,4 +135,4 @@ xcodebuild -project SkeenStatus.xcodeproj -scheme SkeenStatus -destination 'plat
 - Идея волнового шара взята из шейдеров Shadertoy [wdyczG](https://www.shadertoy.com/view/wdyczG) и [4sS3Dc](https://www.shadertoy.com/view/4sS3Dc). Код на Metal написан с нуля.
 - Вся настоящая работа на роутере — заслуга [SKeen](https://github.com/jinndi/SKeen) и [sing-box](https://github.com/SagerNet/sing-box).
 
-> 🫡 Сделал Павел Ерохин (Pavel Erokhin), он же mairwunnx.
+> Сделал Павел Ерохин (Pavel Erokhin), он же mairwunnx.
