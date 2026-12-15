@@ -2,9 +2,7 @@
 
 # Skeen Status
 
-[![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple)](https://www.apple.com/macos/) [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://www.swift.org) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-
-🟢 **Skeen Status** watches [skeen](https://github.com/jinndi/SKeen) on your Keenetic router from the Mac menu bar. A dot tells you at a glance whether sing-box is running, and a banner tells you the moment it stops, so you never wonder why a blocked site won’t open.
+**Skeen Status** watches [skeen](https://github.com/jinndi/SKeen) on your Keenetic router from the Mac menu bar. A dot tells you at a glance whether sing-box is running, and a banner tells you the moment it stops, so you never wonder why a blocked site won’t open.
 
 The app keeps one SSH session to the router and asks `skeen status` every 15 seconds. It also reads sing-box’s own Clash API for traffic, connections, and the current outbound. You can start or restart skeen from the window, and run your own scripts on this Mac when it goes down or comes back.
 
@@ -18,21 +16,20 @@ The app keeps one SSH session to the router and asks `skeen status` every 15 sec
 
 ## What you get
 
-- 🟢 **A dot in the menu bar**: green while skeen runs, red when it stopped, yellow when the router is out of reach. The menu shows the PID, memory, uptime, traffic, and the outbound in use.
-- 📊 **An overview with charts**: speed, connections, memory, and availability, from the last five minutes to all time. Hover a chart to read the exact value.
-- 🔔 **Banners that mean it**: one bad reading is checked again 3 seconds later, so a restart or a Mac waking from sleep never rings a false alarm. The banner says how long sing-box ran or how long it was down, and a button starts it again.
-- 🎛️ **skeen at hand**: start, stop, restart, reload, and check the config. Everything that cuts traffic asks first.
-- 📜 **The sing-box log**: tail it live, filter warnings and errors, search, or pause.
-- ⚙️ **Scripts on this Mac**: run any shell commands when skeen goes down or comes back, for example to switch your own VPN on.
-- 🧭 **Reads skeen, not its wording**: skeen 5 prints its status in Russian and in color, and the app reads it all the same. A live Clash API proves sing-box runs even when SSH drops.
-- 🔐 **Safe by default**: the password lives in the Keychain, the router’s host key is pinned on first connect, and a changed key stops the app from talking to an impostor.
-- 📦 **Move to another Mac in one file**: export the settings, the password, and the pinned key in a file sealed with a passphrase you choose.
-- 🌐 **English and Russian**: the app follows macOS, or pick a language in **General**. System Settings → General → Language & Region → Applications works too.
-- 🪟 **Liquid Glass**: the window uses macOS 26’s native glass, and the status orb is a Metal shader of flowing waves.
+- **A dot in the menu bar**: green while skeen runs, red when it stopped, yellow when the router is out of reach. The menu shows the PID, memory, uptime, traffic, and the outbound in use.
+- **An overview with charts**: speed, connections, memory, and availability, from the last five minutes to all time. Hover a chart to read the exact value.
+- **Banners only for real stops**: one bad reading is checked again 3 seconds later, so a restart or a Mac waking from sleep doesn’t raise a banner. The banner says how long sing-box ran or how long it was down, and a button starts it again.
+- **skeen controls**: start, stop, restart, reload, and check the config. Everything that cuts traffic asks first.
+- **The sing-box log**: tail it live, filter warnings and errors, search, or pause.
+- **Scripts on this Mac**: run any shell commands when skeen goes down or comes back, for example to switch your own VPN on.
+- **Reads skeen, not its wording**: skeen 5 prints its status in Russian and in color, and the app reads it all the same. A live Clash API shows sing-box runs even when SSH drops.
+- **Keychain and a pinned host key**: the password lives in the Keychain, and the app pins the router’s host key on first connect and refuses a changed one.
+- **Move to another Mac in one file**: export the settings, the password, and the pinned key in a file sealed with a passphrase you choose.
+- **English and Russian**: the app follows macOS, or pick a language in **General**.
 
 ## Get started
 
-1. Install Xcode from the App Store. There’s no signed release yet, so the app builds on your Mac.
+1. You need macOS 26 and Xcode from the App Store. There’s no signed release yet, so the app builds on your Mac.
 2. Run the installer. It builds the app and puts it into `/Applications`:
 
    ```sh
